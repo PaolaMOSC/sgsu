@@ -10,6 +10,11 @@ dependencias de la universidad.
 - **Arquitectura:** por capas (Presentación → Servicios → Dominio → Repositorios → BD)
 - **Patrones:** State, Observer, Repository, Factory, Decorator
 
+## Integrantes
+
+- Zharick Brailey Roca Camargo
+- Yesenia Paola Mosquera Chala
+
 ## Instalación
 
 ```bash

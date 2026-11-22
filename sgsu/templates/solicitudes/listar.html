@@ -27,5 +27,5 @@
     <td class="{{ 'vencida' if s.esta_vencida() }}">{{ s.fecha_limite|fecha }}</td></tr>
   {% else %}<tr><td colspan="9">No hay solicitudes con esos criterios.</td></tr>{% endfor %}
 </table>
-<p style="color:#5b6878;font-size:13px">{{ solicitudes|length }} solicitud(es).</p>
+<p style="color:var(--suave);font-size:13px">{{ solicitudes|length }} solicitud(es).</p>
 {% endblock %}

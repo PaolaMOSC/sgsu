@@ -3,7 +3,7 @@
 {% block publico %}
 <div class="login">
   <div class="marca">SGSU</div>
-  <p style="text-align:center;color:#5b6878;margin-top:4px">Sistema de Gestión de Servicios y Solicitudes Universitarias</p>
+  <p class="lema">Sistema de Gestión de Servicios y Solicitudes Universitarias</p>
   <div class="tarjeta">
     {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
     <form method="post">
@@ -18,5 +18,6 @@
       admin@universidad.edu.co · Admin123*<br>
       supervisor@ / funcionario@ / estudiante@universidad.edu.co · Clave123*</div>
   </div>
+  <div class="creditos">Desarrollado por Zharick Brailey Roca Camargo<br>y Yesenia Paola Mosquera Chala</div>
 </div>
 {% endblock %}

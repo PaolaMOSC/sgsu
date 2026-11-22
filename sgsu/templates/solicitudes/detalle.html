@@ -61,7 +61,7 @@
   <div class="tarjeta"><h2 style="margin-top:0">Observaciones</h2>
     {% for o in s.observaciones %}
     <div class="linea"><div class="f">{{ o.fecha|fecha }} · {{ o.autor_nombre }}</div>{{ o.texto }}</div>
-    {% else %}<p style="color:#5b6878">Sin observaciones.</p>{% endfor %}
+    {% else %}<p style="color:var(--suave)">Sin observaciones.</p>{% endfor %}
   </div>
 </div>
 {% endblock %}
