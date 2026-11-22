@@ -1,0 +1,47 @@
+erDiagram
+    ROL ||--o{ USUARIO : "clasifica"
+    USUARIO ||--o{ SOLICITUD : "registra"
+    USUARIO |o--o{ SOLICITUD : "atiende (responsable)"
+    CATEGORIA ||--o{ SOLICITUD : "tipifica"
+    SOLICITUD ||--|{ HISTORIAL_ESTADO : "tiene"
+    USUARIO ||--o{ HISTORIAL_ESTADO : "ejecuta"
+    SOLICITUD ||--o{ OBSERVACION : "recibe"
+    USUARIO ||--o{ OBSERVACION : "escribe"
+    USUARIO ||--o{ NOTIFICACION : "recibe"
+    SOLICITUD |o--o{ NOTIFICACION : "origina"
+    ROL { int id PK
+          string nombre UK }
+    USUARIO { int id PK
+          string documento UK
+          string nombre
+          string correo UK
+          string password_hash
+          boolean activo }
+    CATEGORIA { int id PK
+          string nombre UK
+          int tiempo_respuesta_horas
+          boolean activa }
+    SOLICITUD { int id PK
+          string codigo UK
+          string asunto
+          string descripcion
+          string prioridad
+          string estado
+          string canal
+          string solucion
+          datetime fecha_registro
+          datetime fecha_limite }
+    HISTORIAL_ESTADO { int id PK
+          string estado_anterior
+          string estado_nuevo
+          string motivo
+          datetime fecha }
+    OBSERVACION { int id PK
+          string texto
+          datetime fecha }
+    NOTIFICACION { int id PK
+          string tipo
+          string mensaje
+          boolean leida }
+    PARAMETRO { string clave PK
+          string valor }

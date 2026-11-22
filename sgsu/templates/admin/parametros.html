@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Parámetros{% endblock %}
+{% block contenido %}
+<h1>Parámetros del sistema</h1>
+<table>
+  <tr><th>Clave</th><th>Descripción</th><th>Valor</th></tr>
+  {% for p in parametros %}
+  <tr><td><code>{{ p.clave }}</code></td><td>{{ p.descripcion }}</td>
+    <td><form method="post" style="display:flex;gap:6px"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="clave" value="{{ p.clave }}"><input name="valor" value="{{ p.valor }}" style="width:150px">
+      <button class="boton sec">Guardar</button></form></td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

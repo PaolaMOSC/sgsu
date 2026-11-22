@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Notificaciones{% endblock %}
+{% block contenido %}
+<h1>Notificaciones</h1>
+<form method="post" action="{{ url_for('notificaciones.leer') }}" style="margin-bottom:12px">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="boton sec">Marcar todas como leídas</button></form>
+<table>
+  <tr><th>Fecha</th><th>Tipo</th><th>Mensaje</th><th></th></tr>
+  {% for n in notificaciones %}
+  <tr class="{{ '' if n.leida else 'no-leida' }}"><td>{{ n.fecha|fecha }}</td><td>{{ n.tipo.value|replace('_',' ')|title }}</td><td>{{ n.mensaje }}</td>
+    <td>{% if n.solicitud_id %}<form method="post" action="{{ url_for('notificaciones.leer') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ n.id }}">
+      <input type="hidden" name="ir" value="{{ url_for('solicitudes.detalle', id_=n.solicitud_id) }}"><button class="boton sec">Ver</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="4">No tiene notificaciones.</td></tr>{% endfor %}
+</table>
+{% endblock %}

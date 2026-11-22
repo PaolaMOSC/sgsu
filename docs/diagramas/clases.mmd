@@ -1,0 +1,120 @@
+classDiagram
+    direction TB
+    class Usuario {
+        -id: int
+        -documento: str
+        -nombre: str
+        -correo: str
+        -password_hash: str
+        -rol: NombreRol
+        -activo: bool
+        +tiene_rol(roles) bool
+        +es_gestor() bool
+    }
+    class Categoria {
+        -id: int
+        -nombre: str
+        -descripcion: str
+        -tiempo_respuesta_horas: int
+        -activa: bool
+        +validar() list~str~
+    }
+    class Solicitud {
+        -id: int
+        -codigo: str
+        -asunto: str
+        -descripcion: str
+        -prioridad: Prioridad
+        -estado: str
+        -canal: Canal
+        -solucion: str
+        -fecha_registro: datetime
+        -fecha_limite: datetime
+        -fecha_resolucion: datetime
+        -fecha_cierre: datetime
+        +esta_vencida(ahora) bool
+        +pertenece_a(usuario) bool
+        +asignada_a(usuario) bool
+    }
+    class HistorialEstado {
+        -estado_anterior: str
+        -estado_nuevo: str
+        -motivo: str
+        -fecha: datetime
+    }
+    class Observacion {
+        -texto: str
+        -fecha: datetime
+    }
+    class Notificacion {
+        -tipo: TipoNotificacion
+        -mensaje: str
+        -leida: bool
+        -fecha: datetime
+    }
+    class EstadoSolicitud {
+        <<abstract>>
+        +nombre: str
+        +transiciones: dict
+        +editable: bool
+        +destinos_para(usuario, solicitud) list
+        +validar(destino, usuario, solicitud)
+    }
+    class Registrada
+    class Asignada
+    class EnProceso
+    class Resuelta
+    class Cerrada
+    class Rechazada
+    class Reabierta
+    class SolicitudService {
+        +registrar(solicitante, categoria, asunto, descripcion, prioridad) Solicitud
+        +asignar(id, responsable, gestor, motivo) Solicitud
+        +cambiar_estado(id, destino, usuario, motivo, solucion) Solicitud
+        +agregar_observacion(id, autor, texto) Observacion
+        +obtener_para(id, usuario) Solicitud
+        +listar_para(usuario, filtros) list
+    }
+    class PublicadorEventos {
+        -suscriptores: dict
+        +suscribir(evento, manejador)
+        +publicar(evento)
+    }
+    class NotificacionService {
+        +al_registrar(e)
+        +al_asignar(e)
+        +al_cambiar_estado(e)
+        +al_observar(e)
+    }
+    class SolicitudRepository {
+        +por_id(id) Solicitud
+        +buscar(filtros) list
+        +insertar(s)
+        +actualizar(s)
+    }
+    class ReporteService {
+        +indicadores(desde, hasta) dict
+        +por_estado() list
+        +por_responsable() list
+        +exportar_csv() str
+    }
+    Usuario "1" -- "0..*" Solicitud : solicita
+    Usuario "0..1" -- "0..*" Solicitud : atiende
+    Categoria "1" -- "0..*" Solicitud : clasifica
+    Solicitud "1" *-- "1..*" HistorialEstado : historial
+    Solicitud "1" *-- "0..*" Observacion : observaciones
+    Usuario "1" -- "0..*" Notificacion : recibe
+    Solicitud ..> EstadoSolicitud : estado actual
+    EstadoSolicitud <|-- Registrada
+    EstadoSolicitud <|-- Asignada
+    EstadoSolicitud <|-- EnProceso
+    EstadoSolicitud <|-- Resuelta
+    EstadoSolicitud <|-- Cerrada
+    EstadoSolicitud <|-- Rechazada
+    EstadoSolicitud <|-- Reabierta
+    SolicitudService --> SolicitudRepository : usa
+    SolicitudService --> EstadoSolicitud : delega validación
+    SolicitudService --> PublicadorEventos : publica
+    PublicadorEventos o-- NotificacionService : observador
+    NotificacionService ..> Notificacion : crea
+    ReporteService ..> Solicitud : consulta

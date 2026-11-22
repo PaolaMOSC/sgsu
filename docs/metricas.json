@@ -1,0 +1,284 @@
+{
+  "archivos": [
+    {
+      "archivo": "sgsu/__init__.py",
+      "loc": 52,
+      "sloc": 40,
+      "clases": 0,
+      "funciones": 3,
+      "cc_prom": 2.0,
+      "cc_max": 4,
+      "sentencias": 29,
+      "cubiertas": 29,
+      "cobertura": 100.0
+    },
+    {
+      "archivo": "sgsu/db.py",
+      "loc": 154,
+      "sloc": 126,
+      "clases": 0,
+      "funciones": 10,
+      "cc_prom": 2.7,
+      "cc_max": 10,
+      "sentencias": 80,
+      "cubiertas": 74,
+      "cobertura": 92.5
+    },
+    {
+      "archivo": "sgsu/dominio/__init__.py",
+      "loc": 0,
+      "sloc": 0,
+      "clases": 0,
+      "funciones": 0,
+      "cc_prom": 0,
+      "cc_max": 0,
+      "sentencias": 0,
+      "cubiertas": 0,
+      "cobertura": 100.0
+    },
+    {
+      "archivo": "sgsu/dominio/entidades.py",
+      "loc": 157,
+      "sloc": 126,
+      "clases": 11,
+      "funciones": 6,
+      "cc_prom": 2.83,
+      "cc_max": 7,
+      "sentencias": 113,
+      "cubiertas": 112,
+      "cobertura": 99.1
+    },
+    {
+      "archivo": "sgsu/dominio/estados.py",
+      "loc": 147,
+      "sloc": 97,
+      "clases": 9,
+      "funciones": 10,
+      "cc_prom": 1.7,
+      "cc_max": 3,
+      "sentencias": 68,
+      "cubiertas": 68,
+      "cobertura": 100.0
+    },
+    {
+      "archivo": "sgsu/repositorios/__init__.py",
+      "loc": 245,
+      "sloc": 200,
+      "clases": 8,
+      "funciones": 32,
+      "cc_prom": 2.0,
+      "cc_max": 9,
+      "sentencias": 124,
+      "cubiertas": 123,
+      "cobertura": 99.2
+    },
+    {
+      "archivo": "sgsu/servicios/__init__.py",
+      "loc": 6,
+      "sloc": 4,
+      "clases": 2,
+      "funciones": 0,
+      "cc_prom": 0,
+      "cc_max": 0,
+      "sentencias": 2,
+      "cubiertas": 2,
+      "cobertura": 100.0
+    },
+    {
+      "archivo": "sgsu/servicios/eventos.py",
+      "loc": 45,
+      "sloc": 33,
+      "clases": 2,
+      "funciones": 4,
+      "cc_prom": 1.75,
+      "cc_max": 3,
+      "sentencias": 26,
+      "cubiertas": 26,
+      "cobertura": 100.0
+    },
+    {
+      "archivo": "sgsu/servicios/fabrica.py",
+      "loc": 47,
+      "sloc": 38,
+      "clases": 1,
+      "funciones": 1,
+      "cc_prom": 1.0,
+      "cc_max": 1,
+      "sentencias": 28,
+      "cubiertas": 28,
+      "cobertura": 100.0
+    },
+    {
+      "archivo": "sgsu/servicios/notificaciones.py",
+      "loc": 111,
+      "sloc": 90,
+      "clases": 2,
+      "funciones": 14,
+      "cc_prom": 1.93,
+      "cc_max": 5,
+      "sentencias": 77,
+      "cubiertas": 77,
+      "cobertura": 100.0
+    },
+    {
+      "archivo": "sgsu/servicios/reportes.py",
+      "loc": 89,
+      "sloc": 77,
+      "clases": 1,
+      "funciones": 9,
+      "cc_prom": 2.22,
+      "cc_max": 4,
+      "sentencias": 48,
+      "cubiertas": 46,
+      "cobertura": 95.8
+    },
+    {
+      "archivo": "sgsu/servicios/solicitudes.py",
+      "loc": 195,
+      "sloc": 174,
+      "clases": 1,
+      "funciones": 15,
+      "cc_prom": 4.4,
+      "cc_max": 12,
+      "sentencias": 152,
+      "cubiertas": 149,
+      "cobertura": 98.0
+    },
+    {
+      "archivo": "sgsu/servicios/usuarios.py",
+      "loc": 152,
+      "sloc": 122,
+      "clases": 4,
+      "funciones": 20,
+      "cc_prom": 3.2,
+      "cc_max": 12,
+      "sentencias": 115,
+      "cubiertas": 112,
+      "cobertura": 97.4
+    },
+    {
+      "archivo": "sgsu/web/__init__.py",
+      "loc": 0,
+      "sloc": 0,
+      "clases": 0,
+      "funciones": 0,
+      "cc_prom": 0,
+      "cc_max": 0,
+      "sentencias": 0,
+      "cubiertas": 0,
+      "cobertura": 100.0
+    },
+    {
+      "archivo": "sgsu/web/admin.py",
+      "loc": 78,
+      "sloc": 66,
+      "clases": 0,
+      "funciones": 5,
+      "cc_prom": 3.6,
+      "cc_max": 6,
+      "sentencias": 46,
+      "cubiertas": 42,
+      "cobertura": 91.3
+    },
+    {
+      "archivo": "sgsu/web/auth.py",
+      "loc": 60,
+      "sloc": 48,
+      "clases": 0,
+      "funciones": 5,
+      "cc_prom": 2.8,
+      "cc_max": 5,
+      "sentencias": 41,
+      "cubiertas": 38,
+      "cobertura": 92.7
+    },
+    {
+      "archivo": "sgsu/web/notificaciones.py",
+      "loc": 20,
+      "sloc": 14,
+      "clases": 0,
+      "funciones": 2,
+      "cc_prom": 3.0,
+      "cc_max": 5,
+      "sentencias": 10,
+      "cubiertas": 10,
+      "cobertura": 100.0
+    },
+    {
+      "archivo": "sgsu/web/reportes.py",
+      "loc": 24,
+      "sloc": 18,
+      "clases": 0,
+      "funciones": 2,
+      "cc_prom": 1.0,
+      "cc_max": 1,
+      "sentencias": 11,
+      "cubiertas": 11,
+      "cobertura": 100.0
+    },
+    {
+      "archivo": "sgsu/web/seguridad.py",
+      "loc": 83,
+      "sloc": 67,
+      "clases": 0,
+      "funciones": 12,
+      "cc_prom": 2.92,
+      "cc_max": 9,
+      "sentencias": 52,
+      "cubiertas": 50,
+      "cobertura": 96.2
+    },
+    {
+      "archivo": "sgsu/web/solicitudes.py",
+      "loc": 100,
+      "sloc": 82,
+      "clases": 0,
+      "funciones": 10,
+      "cc_prom": 2.0,
+      "cc_max": 4,
+      "sentencias": 56,
+      "cubiertas": 52,
+      "cobertura": 92.9
+    }
+  ],
+  "total": {
+    "loc": 1765,
+    "sloc": 1422,
+    "clases": 41,
+    "funciones": 160,
+    "sentencias": 1078,
+    "cubiertas": 1049,
+    "cobertura": 97.3,
+    "cc_prom": 2.57,
+    "cc_max": 12,
+    "funciones_cc_mayor_10": [
+      "sgsu/servicios/solicitudes.py:_validar_registro",
+      "sgsu/servicios/usuarios.py:_validar"
+    ],
+    "top_cc": [
+      [
+        "sgsu/servicios/solicitudes.py:_validar_registro",
+        12
+      ],
+      [
+        "sgsu/servicios/usuarios.py:_validar",
+        12
+      ],
+      [
+        "sgsu/db.py:sembrar_demo",
+        10
+      ],
+      [
+        "sgsu/servicios/solicitudes.py:cambiar_estado",
+        10
+      ],
+      [
+        "sgsu/repositorios/__init__.py:buscar",
+        9
+      ]
+    ],
+    "plantillas": 14,
+    "loc_plantillas": 341,
+    "loc_pruebas": 546
+  }
+}

@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    actor F as Funcionario
+    participant V as SolicitudesController (Flask)
+    participant S as SolicitudService
+    participant E as EstadoSolicitud (EnProceso)
+    participant R as SolicitudRepository
+    participant H as HistorialRepository
+    participant P as PublicadorEventos
+    participant N as NotificacionService
+    F->>V: POST /solicitudes/8/estado (destino=RESUELTA, motivo, solución)
+    V->>S: cambiar_estado(8, RESUELTA, usuario, motivo, solución)
+    S->>R: por_id(8)
+    R-->>S: Solicitud
+    S->>E: validar(RESUELTA, usuario, solicitud)
+    alt transición no permitida o usuario no es el responsable
+        E-->>S: TransicionInvalida
+        S-->>V: error
+        V-->>F: mensaje de error
+    else válida
+        S->>S: exigir motivo y solución (regla de negocio)
+        S->>R: actualizar(solicitud)
+        S->>H: agregar(anterior, nuevo, usuario, motivo, fecha)
+        S->>P: publicar(ESTADO_CAMBIADO)
+        P->>N: al_cambiar_estado(evento)
+        N->>N: crear notificación para el solicitante
+        S->>S: commit de la transacción
+        S-->>V: Solicitud RESUELTA
+        V-->>F: redirige al detalle con "Estado actualizado"
+    end

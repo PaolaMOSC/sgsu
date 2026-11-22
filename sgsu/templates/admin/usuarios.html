@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Usuarios{% endblock %}
+{% block contenido %}
+<h1>Usuarios y roles</h1>
+<form class="filtros" method="get">
+  <div><label>Buscar</label><input name="q" value="{{ q }}" placeholder="Nombre, correo o documento"></div>
+  <div><label>Rol</label><select name="rol"><option value="">Todos</option>
+    {% for r in roles %}<option value="{{ r.nombre }}" {% if r.nombre == rol %}selected{% endif %}>{{ r.nombre|title }}</option>{% endfor %}</select></div>
+  <button class="boton sec">Filtrar</button>
+  <a class="boton" href="{{ url_for('admin.usuario_form') }}">+ Nuevo usuario</a>
+</form>
+<table>
+  <tr><th>Documento</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Dependencia</th><th>Estado</th><th></th></tr>
+  {% for u in usuarios %}
+  <tr><td>{{ u.documento }}</td><td>{{ u.nombre }}</td><td>{{ u.correo }}</td><td>{{ u.rol.value|title }}</td>
+      <td>{{ u.dependencia or '—' }}</td><td>{{ 'Activo' if u.activo else 'Inactivo' }}</td>
+      <td><a href="{{ url_for('admin.usuario_form', id_=u.id) }}">Editar</a></td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

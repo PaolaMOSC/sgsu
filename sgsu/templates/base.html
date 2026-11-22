@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}SGSU{% endblock %} · SGSU</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+{% if usuario %}
+<div class="layout">
+  <nav class="lateral">
+    <div class="marca">SGSU</div>
+    <div class="sub">Gestión de solicitudes universitarias</div>
+    {% if usuario.rol in (Rol.ESTUDIANTE, Rol.FUNCIONARIO) %}
+      <a href="{{ url_for('solicitudes.nueva') }}">+ Nueva solicitud</a>
+    {% endif %}
+    {% if usuario.rol == Rol.ESTUDIANTE %}
+      <a href="{{ url_for('solicitudes.listar') }}">Mis solicitudes</a>
+    {% elif usuario.rol == Rol.FUNCIONARIO %}
+      <a href="{{ url_for('solicitudes.listar') }}">Solicitudes asignadas</a>
+      <a href="{{ url_for('solicitudes.listar', vista='mias') }}">Mis solicitudes</a>
+    {% else %}
+      <a href="{{ url_for('solicitudes.listar') }}">Todas las solicitudes</a>
+      <a href="{{ url_for('reportes.tablero') }}">Reportes e indicadores</a>
+    {% endif %}
+    {% if usuario.rol == Rol.ADMINISTRADOR %}
+      <a href="{{ url_for('admin.usuarios') }}">Usuarios y roles</a>
+      <a href="{{ url_for('admin.categorias') }}">Categorías</a>
+      <a href="{{ url_for('admin.parametros') }}">Parámetros</a>
+    {% endif %}
+    <a href="{{ url_for('notificaciones.listar') }}">Notificaciones{% if no_leidas %} ({{ no_leidas }}){% endif %}</a>
+    <div class="usuario">
+      {{ usuario.nombre }}<div class="rol">{{ usuario.rol.value|title }}</div>
+      <a href="{{ url_for('auth.cambiar_clave') }}" style="padding:6px 0">Cambiar contraseña</a>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button>Cerrar sesión</button>
+      </form>
+    </div>
+  </nav>
+  <main>
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+    {% block contenido %}{% endblock %}
+  </main>
+</div>
+{% else %}
+  {% block publico %}{% endblock %}
+{% endif %}
+</body>
+</html>

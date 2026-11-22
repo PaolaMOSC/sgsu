@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Usuario{% endblock %}
+{% block contenido %}
+<h1>{{ 'Editar usuario' if u else 'Nuevo usuario' }}</h1>
+<form method="post" class="tarjeta" style="max-width:640px">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="grid2">
+    <div class="campo"><label>Documento</label><input name="documento" required value="{{ datos.documento or (u.documento if u else '') }}"></div>
+    <div class="campo"><label>Nombre completo</label><input name="nombre" required value="{{ datos.nombre or (u.nombre if u else '') }}"></div>
+    <div class="campo"><label>Correo</label><input name="correo" type="email" required value="{{ datos.correo or (u.correo if u else '') }}"></div>
+    <div class="campo"><label>Rol</label><select name="rol">
+      {% set actual = datos.rol or (u.rol.value if u else 'ESTUDIANTE') %}
+      {% for r in roles %}<option value="{{ r.nombre }}" {% if r.nombre == actual %}selected{% endif %}>{{ r.nombre|title }}</option>{% endfor %}</select></div>
+    <div class="campo"><label>Dependencia / Programa</label><input name="dependencia" value="{{ datos.dependencia or (u.dependencia if u and u.dependencia else '') }}"></div>
+    <div class="campo"><label>Estado</label><select name="activo">
+      <option value="1">Activo</option><option value="0" {% if u and not u.activo %}selected{% endif %}>Inactivo</option></select></div>
+    <div class="campo"><label>Contraseña {{ '(dejar vacía para no cambiarla)' if u else '' }}</label><input type="password" name="clave"></div>
+  </div>
+  <button class="boton">Guardar</button> <a class="boton sec" href="{{ url_for('admin.usuarios') }}">Cancelar</a>
+</form>
+{% endblock %}

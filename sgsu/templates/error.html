@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block titulo %}Error {{ codigo }}{% endblock %}
+{% block contenido %}<div class="tarjeta"><h1>Error {{ codigo }}</h1><p>{{ mensaje }}</p>
+<a class="boton sec" href="{{ url_for('auth.index') }}">Volver al inicio</a></div>{% endblock %}
+{% block publico %}<div class="login tarjeta"><h1>Error {{ codigo }}</h1><p>{{ mensaje }}</p>
+<a class="boton" href="{{ url_for('auth.login') }}">Iniciar sesión</a></div>{% endblock %}

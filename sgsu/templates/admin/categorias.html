@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Categorías{% endblock %}
+{% block contenido %}
+<h1>Categorías de solicitudes</h1>
+<p><a class="boton" href="{{ url_for('admin.categoria_form') }}">+ Nueva categoría</a></p>
+<table>
+  <tr><th>Nombre</th><th>Descripción</th><th>Tiempo de respuesta</th><th>Estado</th><th></th></tr>
+  {% for c in categorias %}
+  <tr><td>{{ c.nombre }}</td><td>{{ c.descripcion }}</td><td>{{ c.tiempo_respuesta_horas }} h</td>
+      <td>{{ 'Activa' if c.activa else 'Inactiva' }}</td><td><a href="{{ url_for('admin.categoria_form', id_=c.id) }}">Editar</a></td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

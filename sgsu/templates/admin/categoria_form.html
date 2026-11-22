@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Categoría{% endblock %}
+{% block contenido %}
+<h1>{{ 'Editar categoría' if c else 'Nueva categoría' }}</h1>
+<form method="post" class="tarjeta" style="max-width:560px">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="campo"><label>Nombre</label><input name="nombre" required value="{{ datos.nombre or (c.nombre if c else '') }}"></div>
+  <div class="campo"><label>Descripción</label><textarea name="descripcion" required>{{ datos.descripcion or (c.descripcion if c else '') }}</textarea></div>
+  <div class="grid2">
+    <div class="campo"><label>Tiempo de respuesta (horas)</label><input name="horas" type="number" min="1" required value="{{ datos.horas or (c.tiempo_respuesta_horas if c else 48) }}"></div>
+    <div class="campo"><label>Estado</label><select name="activa"><option value="1">Activa</option>
+      <option value="0" {% if c and not c.activa %}selected{% endif %}>Inactiva</option></select></div>
+  </div>
+  <button class="boton">Guardar</button> <a class="boton sec" href="{{ url_for('admin.categorias') }}">Cancelar</a>
+</form>
+{% endblock %}

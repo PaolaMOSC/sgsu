@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Solicitudes{% endblock %}
+{% block contenido %}
+<h1>{% if usuario.rol == Rol.ESTUDIANTE or f.vista == 'mias' %}Mis solicitudes{% elif usuario.rol == Rol.FUNCIONARIO %}Solicitudes asignadas{% else %}Todas las solicitudes{% endif %}</h1>
+<form class="filtros" method="get">
+  {% if f.vista %}<input type="hidden" name="vista" value="{{ f.vista }}">{% endif %}
+  <div><label>Buscar</label><input name="q" value="{{ f.q or '' }}" placeholder="Código o asunto"></div>
+  <div><label>Estado</label><select name="estado"><option value="">Todos</option>
+    {% for e in estados %}<option value="{{ e }}" {% if f.estado == e %}selected{% endif %}>{{ e|estado }}</option>{% endfor %}</select></div>
+  <div><label>Categoría</label><select name="categoria"><option value="">Todas</option>
+    {% for c in categorias %}<option value="{{ c.id }}" {% if f.categoria == c.id|string %}selected{% endif %}>{{ c.nombre }}</option>{% endfor %}</select></div>
+  <div><label>Prioridad</label><select name="prioridad"><option value="">Todas</option>
+    {% for p in ['ALTA','MEDIA','BAJA'] %}<option {% if f.prioridad == p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></div>
+  <div><label>Desde</label><input type="date" name="desde" value="{{ f.desde or '' }}"></div>
+  <div><label>Hasta</label><input type="date" name="hasta" value="{{ f.hasta or '' }}"></div>
+  <button class="boton sec">Filtrar</button>
+</form>
+<table>
+  <tr><th>Código</th><th>Asunto</th><th>Categoría</th><th>Prioridad</th><th>Estado</th>
+      {% if usuario.rol != Rol.ESTUDIANTE %}<th>Solicitante</th>{% endif %}<th>Responsable</th><th>Registro</th><th>Límite</th></tr>
+  {% for s in solicitudes %}
+  <tr><td><a href="{{ url_for('solicitudes.detalle', id_=s.id) }}">{{ s.codigo }}</a></td><td>{{ s.asunto }}</td>
+    <td>{{ s.categoria_nombre }}</td><td class="p-{{ s.prioridad.value }}">{{ s.prioridad.value|title }}</td>
+    <td><span class="badge e-{{ s.estado }}">{{ s.estado|estado }}</span></td>
+    {% if usuario.rol != Rol.ESTUDIANTE %}<td>{{ s.solicitante_nombre }}</td>{% endif %}
+    <td>{{ s.responsable_nombre or '—' }}</td><td>{{ s.fecha_registro|fecha }}</td>
+    <td class="{{ 'vencida' if s.esta_vencida() }}">{{ s.fecha_limite|fecha }}</td></tr>
+  {% else %}<tr><td colspan="9">No hay solicitudes con esos criterios.</td></tr>{% endfor %}
+</table>
+<p style="color:#5b6878;font-size:13px">{{ solicitudes|length }} solicitud(es).</p>
+{% endblock %}

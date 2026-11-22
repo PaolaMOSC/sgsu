@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block publico %}
+<div class="login">
+  <div class="marca">SGSU</div>
+  <p style="text-align:center;color:#5b6878;margin-top:4px">Sistema de Gestión de Servicios y Solicitudes Universitarias</p>
+  <div class="tarjeta">
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+    <form method="post">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="campo"><label for="correo">Correo institucional</label>
+        <input id="correo" name="correo" type="email" required value="{{ correo or '' }}" autofocus></div>
+      <div class="campo"><label for="clave">Contraseña</label>
+        <input id="clave" name="clave" type="password" required></div>
+      <button class="boton" style="width:100%">Ingresar</button>
+    </form>
+    <div class="demo"><b>Usuarios de demostración</b><br>
+      admin@universidad.edu.co · Admin123*<br>
+      supervisor@ / funcionario@ / estudiante@universidad.edu.co · Clave123*</div>
+  </div>
+</div>
+{% endblock %}

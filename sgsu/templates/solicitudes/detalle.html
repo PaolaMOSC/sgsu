@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block titulo %}{{ s.codigo }}{% endblock %}
+{% block contenido %}
+<h1>{{ s.codigo }} · {{ s.asunto }} <span class="badge e-{{ s.estado }}">{{ s.estado|estado }}</span></h1>
+<div class="grid2">
+  <div class="tarjeta">
+    <dl class="datos">
+      <dt>Solicitante</dt><dd>{{ s.solicitante_nombre }}</dd>
+      <dt>Categoría</dt><dd>{{ s.categoria_nombre }}</dd>
+      <dt>Prioridad · Canal</dt><dd class="p-{{ s.prioridad.value }}">{{ s.prioridad.value|title }} · {{ s.canal.value|title }}</dd>
+      <dt>Responsable</dt><dd>{{ s.responsable_nombre or 'Sin asignar' }}</dd>
+      <dt>Fecha de registro</dt><dd>{{ s.fecha_registro|fecha }}</dd>
+      <dt>Fecha límite de respuesta</dt><dd class="{{ 'vencida' if vencida }}">{{ s.fecha_limite|fecha }}{% if vencida %} · fuera de tiempo{% endif %}</dd>
+      <dt>Descripción</dt><dd>{{ s.descripcion }}</dd>
+      {% if s.solucion %}<dt>Solución aplicada</dt><dd>{{ s.solucion }}</dd>{% endif %}
+    </dl>
+  </div>
+  <div>
+    {% if puede_asignar %}
+    <form class="tarjeta" method="post" action="{{ url_for('solicitudes.asignar', id_=s.id) }}">
+      <h2 style="margin-top:0">{{ 'Reasignar' if s.responsable_id else 'Asignar' }} responsable</h2>
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="campo"><select name="responsable" required><option value="">Seleccione funcionario…</option>
+        {% for f in funcionarios %}<option value="{{ f.id }}">{{ f.nombre }} · {{ f.dependencia or '' }}</option>{% endfor %}</select></div>
+      <div class="campo"><input name="motivo" placeholder="Motivo u observación de la asignación" required></div>
+      <button class="boton">Asignar</button>
+    </form>
+    {% endif %}
+    {% if acciones %}
+    <form class="tarjeta" method="post" action="{{ url_for('solicitudes.cambiar_estado', id_=s.id) }}">
+      <h2 style="margin-top:0">Cambiar estado</h2>
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="campo"><label>Nuevo estado</label><select name="destino" id="destino">
+        {% for a in acciones %}<option value="{{ a }}">{{ a|estado }}</option>{% endfor %}</select></div>
+      <div class="campo"><label>Observación o motivo *</label><input name="motivo" required></div>
+      {% if 'RESUELTA' in acciones %}<div class="campo"><label>Solución aplicada (obligatoria para Resuelta)</label><textarea name="solucion"></textarea></div>{% endif %}
+      <button class="boton">Actualizar estado</button>
+    </form>
+    {% endif %}
+    {% if puede_observar %}
+    <form class="tarjeta" method="post" action="{{ url_for('solicitudes.observar', id_=s.id) }}">
+      <h2 style="margin-top:0">Agregar observación</h2>
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="campo"><textarea name="texto" required></textarea></div>
+      <button class="boton sec">Guardar observación</button>
+    </form>
+    {% elif s.estado in ('CERRADA', 'RECHAZADA') %}
+    <div class="tarjeta">Solicitud {{ s.estado|estado|lower }}: no admite modificaciones{% if s.estado == 'CERRADA' %} salvo reapertura autorizada{% endif %}.</div>
+    {% endif %}
+  </div>
+</div>
+<div class="grid2">
+  <div class="tarjeta"><h2 style="margin-top:0">Historial de estados</h2>
+    {% for h in s.historial %}
+    <div class="linea"><div class="f">{{ h.fecha|fecha }} · {{ h.usuario_nombre }}</div>
+      <b>{{ h.estado_anterior|estado if h.estado_anterior else 'Inicio' }} → {{ h.estado_nuevo|estado }}</b>
+      {% if h.responsable_nombre and h.estado_nuevo == 'ASIGNADA' %} · responsable: {{ h.responsable_nombre }}{% endif %}
+      <div>{{ h.motivo }}</div></div>
+    {% endfor %}
+  </div>
+  <div class="tarjeta"><h2 style="margin-top:0">Observaciones</h2>
+    {% for o in s.observaciones %}
+    <div class="linea"><div class="f">{{ o.fecha|fecha }} · {{ o.autor_nombre }}</div>{{ o.texto }}</div>
+    {% else %}<p style="color:#5b6878">Sin observaciones.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

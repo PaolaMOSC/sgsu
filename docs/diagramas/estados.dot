@@ -1,0 +1,26 @@
+digraph estados {
+  rankdir=LR; bgcolor=white; pad=0.3; nodesep=0.55; ranksep=0.9;
+  node [shape=box style="rounded,filled" fillcolor="#e8f0fb" color="#2e75b6" fontname="Helvetica" fontsize=13 penwidth=1.4 margin="0.2,0.1"];
+  edge [fontname="Helvetica" fontsize=10.5 color="#44546a" arrowsize=0.8];
+  inicio [shape=circle style=filled fillcolor=black label="" width=0.22];
+  fin [shape=doublecircle style=filled fillcolor=black label="" width=0.16];
+  REGISTRADA [label="Registrada"]; ASIGNADA [label="Asignada"]; EN_PROCESO [label="En proceso"];
+  RESUELTA [label="Resuelta"]; CERRADA [label="Cerrada" fillcolor="#e0e0e0"]; RECHAZADA [label="Rechazada" fillcolor="#fde2e2" color="#c62828"];
+  REABIERTA [label="Reabierta" fillcolor="#fce4ec" color="#ad1457"];
+  inicio -> REGISTRADA [label="registrar\n(usuario autenticado)"];
+  REGISTRADA -> ASIGNADA [label="asignar\n[gestor, motivo]"];
+  ASIGNADA -> EN_PROCESO [label="iniciar\n[responsable]"];
+  EN_PROCESO -> RESUELTA [label="resolver\n[responsable,\nsolución obligatoria]"];
+  RESUELTA -> CERRADA [label="cerrar\n[solicitante o gestor]"];
+  ASIGNADA -> ASIGNADA [label="reasignar [gestor]"];
+  EN_PROCESO -> ASIGNADA [label="reasignar [gestor]" constraint=false];
+  REGISTRADA -> RECHAZADA [label="rechazar [gestor, motivo]"];
+  ASIGNADA -> RECHAZADA [label="rechazar [gestor]"];
+  RESUELTA -> REABIERTA [label="reabrir\n[solicitante inconforme\no gestor]"];
+  CERRADA -> REABIERTA [label="reapertura autorizada\n[sólo gestor]"];
+  REABIERTA -> EN_PROCESO [label="retomar [responsable]" constraint=false];
+  REABIERTA -> ASIGNADA [label="asignar [gestor]" constraint=false];
+  CERRADA -> fin; RECHAZADA -> fin;
+  {rank=same; RECHAZADA; EN_PROCESO}
+  {rank=same; REABIERTA; CERRADA}
+}
