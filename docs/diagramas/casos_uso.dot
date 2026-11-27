@@ -1,7 +1,7 @@
 digraph CU {
   rankdir=LR; bgcolor=white; pad=0.3; nodesep=0.22; ranksep=1.3; newrank=true;
   node [fontname="Helvetica" fontsize=12];
-  edge [arrowhead=none color="#44546a"];
+  edge [arrowhead=none color="#6a4b53"];
 
   node [shape=box style="rounded" color=white];
   est [label="«actor»\nEstudiante" shape=none image="" fontsize=13 fontname="Helvetica-Bold" xlabel=""];
@@ -9,8 +9,8 @@ digraph CU {
   sup [label="«actor»\nSupervisor" shape=none fontsize=13 fontname="Helvetica-Bold"];
   adm [label="«actor»\nAdministrador" shape=none fontsize=13 fontname="Helvetica-Bold"];
   subgraph cluster_sis {
-    label="SGSU"; fontname="Helvetica-Bold"; fontsize=15; color="#2e75b6"; style=rounded; margin=18;
-    node [shape=ellipse style=filled fillcolor="#e8f0fb" color="#2e75b6" fontsize=11.5];
+    label="SGSU"; fontname="Helvetica-Bold"; fontsize=15; color="#8c374d"; style=rounded; margin=18;
+    node [shape=ellipse style=filled fillcolor="#fbeaee" color="#8c374d" fontsize=11.5];
     cu01 [label="CU01 Iniciar sesión"];
     cu02 [label="CU02 Registrar solicitud"];
     cu03 [label="CU03 Consultar mis solicitudes\ny su historial"];
@@ -25,13 +25,13 @@ digraph CU {
     cu12 [label="CU12 Gestionar categorías"];
     cu13 [label="CU13 Gestionar parámetros"];
     cu14 [label="CU14 Consultar notificaciones"];
-    cu15 [label="Registrar historial\ny notificar" fillcolor="#fff4e0" color="#b26a00"];
+    cu15 [label="Registrar historial\ny notificar" fillcolor="#ffe6ec" color="#8c1b37"];
   }
   est -> {cu01 cu02 cu03 cu04 cu14};
   fun -> {cu01 cu02 cu05 cu06 cu07 cu14};
   sup -> {cu01 cu08 cu09 cu10 cu14 cu04};
   adm -> {cu01 cu11 cu12 cu13 cu08 cu10};
-  edge [style=dashed arrowhead=vee label=" «include»" fontsize=9.5 fontname="Helvetica" fontcolor="#b26a00" color="#b26a00"];
+  edge [style=dashed arrowhead=vee label=" «include»" fontsize=9.5 fontname="Helvetica" fontcolor="#8c1b37" color="#8c1b37"];
   cu02 -> cu15; cu06 -> cu15; cu08 -> cu15;
   {rank=same; est; fun}
   {rank=same; sup; adm}

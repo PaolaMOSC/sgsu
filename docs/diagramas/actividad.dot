@@ -1,22 +1,22 @@
 digraph act {
   rankdir=TB; bgcolor=white; pad=0.3; nodesep=0.5; ranksep=0.32;
   node [fontname="Helvetica" fontsize=11.5 shape=box style="rounded,filled" penwidth=1.3 width=3.2];
-  edge [fontname="Helvetica" fontsize=10 color="#44546a" arrowsize=0.75];
+  edge [fontname="Helvetica" fontsize=10 color="#6a4b53" arrowsize=0.75];
   ini [shape=circle label="" width=0.22 fixedsize=true style=filled fillcolor=black];
   fin [shape=doublecircle label="" width=0.18 fixedsize=true style=filled fillcolor=black];
-  node [fillcolor="#e3f2fd" color="#1565c0"];  /* Estudiante */
+  node [fillcolor="#fde8ed" color="#8c2740"];  /* Estudiante */
   a1 [label="ESTUDIANTE · Inicia sesión"]; a2 [label="ESTUDIANTE · Diligencia solicitud\n(categoría, asunto, descripción, prioridad)"];
   a15 [label="ESTUDIANTE · Revisa la solución"]; a16 [label="ESTUDIANTE · Cierra la solicitud\n(CERRADA)"]; a17 [label="ESTUDIANTE · Reabre con motivo\n(REABIERTA)"];
-  node [fillcolor="#f1f3f5" color="#6c757d"];  /* Sistema */
+  node [fillcolor="#f1f3f5" color="#7d7073"];  /* Sistema */
   a3 [label="SISTEMA · Genera código SOL-AAAA-NNNN y fecha límite\n(horas de la categoría × factor de prioridad)"];
   a4 [label="SISTEMA · Guarda REGISTRADA, historial\ny notifica al supervisor"];
   a9 [label="SISTEMA · Registra ASIGNADA, historial\ny notifica a funcionario y solicitante"];
   a14 [label="SISTEMA · Registra RESUELTA, historial\ny notifica al solicitante"];
-  node [fillcolor="#ede7f6" color="#5e35b1"];  /* Supervisor */
+  node [fillcolor="#f6e8ec" color="#8c3d51"];  /* Supervisor */
   a6 [label="SUPERVISOR · Revisa la solicitud"]; a7 [label="SUPERVISOR · Rechaza con motivo\n(RECHAZADA)"]; a8 [label="SUPERVISOR · Asigna funcionario\ncon motivo"];
-  node [fillcolor="#fff3e0" color="#ef6c00"];  /* Funcionario */
+  node [fillcolor="#ffe6ec" color="#8c1b37"];  /* Funcionario */
   a10 [label="FUNCIONARIO · Inicia atención\n(EN PROCESO)"]; a11 [label="FUNCIONARIO · Gestiona el caso\ny registra observaciones"]; a13 [label="FUNCIONARIO · Registra solución\ny marca RESUELTA"];
-  node [shape=diamond style=filled fillcolor="#fffde7" color="#b28704" width=1.6 fontsize=11];
+  node [shape=diamond style=filled fillcolor="#ffebf0" color="#8c1d39" width=1.6 fontsize=11];
   d1 [label="¿Datos\nválidos?"]; d2 [label="¿Procede?"]; d3 [label="¿Solución\nregistrada?"]; d4 [label="¿Conforme?"];
   ini -> a1 -> a2 -> d1;
   d1 -> a2 [label="no: muestra errores" constraint=false];

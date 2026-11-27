@@ -1,21 +1,21 @@
 digraph arq {
   rankdir=TB; bgcolor=white; pad=0.3; nodesep=0.3; ranksep=0.45; compound=true;
-  node [fontname="Helvetica" fontsize=11 shape=box style="rounded,filled" fillcolor="#e8f0fb" color="#2e75b6"];
-  edge [color="#44546a" arrowsize=0.7 fontname="Helvetica" fontsize=9.5];
-  nav [label="Navegador web\n(HTML + CSS, sin JavaScript obligatorio)" fillcolor="#f1f3f5" color="#6c757d"];
-  subgraph cluster_p { label="Capa de presentación · sgsu/web + templates (Flask, Jinja2)"; fontname="Helvetica-Bold"; style=rounded; color="#1565c0";
-    seg [label="seguridad.py\nsesión · @rol_requerido · CSRF · cabeceras" fillcolor="#fff4e0" color="#b26a00"];
+  node [fontname="Helvetica" fontsize=11 shape=box style="rounded,filled" fillcolor="#fbeaee" color="#8c374d"];
+  edge [color="#6a4b53" arrowsize=0.7 fontname="Helvetica" fontsize=9.5];
+  nav [label="Navegador web\n(HTML + CSS, sin JavaScript obligatorio)" fillcolor="#f1f3f5" color="#7d7073"];
+  subgraph cluster_p { label="Capa de presentación · sgsu/web + templates (Flask, Jinja2)"; fontname="Helvetica-Bold"; style=rounded; color="#8c2740";
+    seg [label="seguridad.py\nsesión · @rol_requerido · CSRF · cabeceras" fillcolor="#ffe6ec" color="#8c1b37"];
     c1 [label="auth"]; c2 [label="admin\n(usuarios, categorías,\nparámetros)"]; c3 [label="solicitudes"]; c4 [label="notificaciones"]; c5 [label="reportes"]; }
-  subgraph cluster_s { label="Capa de servicios (lógica de negocio) · sgsu/servicios"; fontname="Helvetica-Bold"; style=rounded; color="#5e35b1";
-    fab [label="fabrica.construir_servicios()\n«Factory»" fillcolor="#ede7f6" color="#5e35b1"];
+  subgraph cluster_s { label="Capa de servicios (lógica de negocio) · sgsu/servicios"; fontname="Helvetica-Bold"; style=rounded; color="#8c3d51";
+    fab [label="fabrica.construir_servicios()\n«Factory»" fillcolor="#f6e8ec" color="#8c3d51"];
     s1 [label="AuthService\nUsuarioService"]; s2 [label="CategoriaService\nParametroService"]; s3 [label="SolicitudService"];
-    ev [label="PublicadorEventos\n«Observer»" fillcolor="#ede7f6" color="#5e35b1"]; s4 [label="NotificacionService\nCorreoSimuladoObserver"]; s5 [label="ReporteService"]; }
-  subgraph cluster_d { label="Capa de dominio · sgsu/dominio"; fontname="Helvetica-Bold"; style=rounded; color="#2e7d32";
-    d1 [label="Entidades\nUsuario, Categoria, Solicitud,\nHistorialEstado, Observacion, Notificacion" fillcolor="#e8f5e9" color="#2e7d32"];
-    d2 [label="Ciclo de vida «State»\nEstadoSolicitud + 7 estados" fillcolor="#e8f5e9" color="#2e7d32"]; }
-  subgraph cluster_r { label="Capa de acceso a datos · sgsu/repositorios «Repository»"; fontname="Helvetica-Bold"; style=rounded; color="#ef6c00";
-    r1 [label="UsuarioRepository · CategoriaRepository · SolicitudRepository\nHistorialRepository · ObservacionRepository · NotificacionRepository · ParametroRepository" fillcolor="#fff3e0" color="#ef6c00"]; }
-  db [label="SQLite 3\n(8 tablas, claves foráneas, índices, CHECK)" shape=cylinder fillcolor="#f1f3f5" color="#6c757d"];
+    ev [label="PublicadorEventos\n«Observer»" fillcolor="#f6e8ec" color="#8c3d51"]; s4 [label="NotificacionService\nCorreoSimuladoObserver"]; s5 [label="ReporteService"]; }
+  subgraph cluster_d { label="Capa de dominio · sgsu/dominio"; fontname="Helvetica-Bold"; style=rounded; color="#7d3d4d";
+    d1 [label="Entidades\nUsuario, Categoria, Solicitud,\nHistorialEstado, Observacion, Notificacion" fillcolor="#f5e9ec" color="#7d3d4d"];
+    d2 [label="Ciclo de vida «State»\nEstadoSolicitud + 7 estados" fillcolor="#f5e9ec" color="#7d3d4d"]; }
+  subgraph cluster_r { label="Capa de acceso a datos · sgsu/repositorios «Repository»"; fontname="Helvetica-Bold"; style=rounded; color="#8c1b37";
+    r1 [label="UsuarioRepository · CategoriaRepository · SolicitudRepository\nHistorialRepository · ObservacionRepository · NotificacionRepository · ParametroRepository" fillcolor="#ffe6ec" color="#8c1b37"]; }
+  db [label="SQLite 3\n(8 tablas, claves foráneas, índices, CHECK)" shape=cylinder fillcolor="#f1f3f5" color="#7d7073"];
   nav -> seg [label=" HTTP(S)"]; seg -> c3 [lhead=cluster_p];
   c3 -> fab [ltail=cluster_p lhead=cluster_s label=" usa"];
   s3 -> d2 [lhead=cluster_d label=" valida transiciones"];
