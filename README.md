@@ -10,6 +10,11 @@ dependencias de la universidad.
 - **Arquitectura:** por capas (Presentación → Servicios → Dominio → Repositorios → BD)
 - **Patrones:** State, Observer, Repository, Factory, Decorator
 
+## Informe final
+
+El informe completo (Entregas 1 a 5) está en [docs/informe/Informe_Final_SGSU.docx](docs/informe/Informe_Final_SGSU.docx)
+y en PDF en [docs/informe/Informe_Final_SGSU.pdf](docs/informe/Informe_Final_SGSU.pdf).
+
 ## Integrantes
 
 - Zharick Brailey Roca Camargo
@@ -82,5 +87,5 @@ sgsu/
   schema.sql      esquema relacional
 tests/            pruebas unitarias, de integración y de sistema
 scripts/          métricas de calidad
-docs/             métricas generadas y diagramas
+docs/             informe final, diagramas, prototipos, capturas, pruebas y métricas
 ```
