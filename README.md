@@ -65,7 +65,10 @@ REABIERTA → ASIGNADA (gestor) | EN PROCESO (responsable)
 ```bash
 python -m pytest -q              # 128 pruebas
 python scripts/metricas.py       # LOC, complejidad ciclomática y cobertura → docs/metricas.json
+python scripts/prueba_plataforma.py   # pruebas E2E contra la plataforma en ejecución
 ```
+
+Resultados y evidencia: [docs/pruebas/INFORME_PRUEBAS.md](docs/pruebas/INFORME_PRUEBAS.md)
 
 ## Estructura
 

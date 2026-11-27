@@ -1,0 +1,280 @@
+{
+  "fecha": "2026-11-27T01:02:36",
+  "servidor": "http://127.0.0.1:5000",
+  "marca": "[PRUEBA E2E]",
+  "sello": "20261127010226",
+  "total": 33,
+  "aprobadas": 33,
+  "fallidas": 0,
+  "solicitudes_creadas": {
+    "s1": 14,
+    "s2": 15,
+    "s3": 16
+  },
+  "casos": [
+    {
+      "codigo": "E2E-01",
+      "descripcion": "La página de inicio de sesión y la hoja de estilos cargan",
+      "rol": "Público",
+      "resultado": "APROBADA",
+      "detalle": "HTTP 200 en /login y /static/estilo.css (tema Vino tinto)",
+      "ms": 475
+    },
+    {
+      "codigo": "E2E-02",
+      "descripcion": "Inicio de sesión con los 6 usuarios de demostración",
+      "rol": "Todos",
+      "resultado": "APROBADA",
+      "detalle": "6/6 usuarios autenticados: administrador@sgsu.edu.co, supervisor@sgsu.edu.co, funcionario1@sgsu.edu.co, funcionario2@sgsu.edu.co, estudiante1@sgsu.edu.co, estudiante2@sgsu.edu.co",
+      "ms": 2383
+    },
+    {
+      "codigo": "E2E-03",
+      "descripcion": "Contraseña incorrecta es rechazada",
+      "rol": "Público",
+      "resultado": "APROBADA",
+      "detalle": "HTTP 401 y mensaje de error",
+      "ms": 714
+    },
+    {
+      "codigo": "E2E-04",
+      "descripcion": "Los correos antiguos (@universidad.edu.co) ya no permiten ingresar",
+      "rol": "Público",
+      "resultado": "APROBADA",
+      "detalle": "HTTP 401",
+      "ms": 323
+    },
+    {
+      "codigo": "E2E-05",
+      "descripcion": "Sin sesión, las páginas internas redirigen al login",
+      "rol": "Público",
+      "resultado": "APROBADA",
+      "detalle": "HTTP 302 → /login",
+      "ms": 397
+    },
+    {
+      "codigo": "E2E-06",
+      "descripcion": "Formulario sin token CSRF es rechazado",
+      "rol": "Estudiante",
+      "resultado": "APROBADA",
+      "detalle": "HTTP 400",
+      "ms": 17
+    },
+    {
+      "codigo": "E2E-07",
+      "descripcion": "Estudiante no accede a reportes ni administración",
+      "rol": "Estudiante",
+      "resultado": "APROBADA",
+      "detalle": "HTTP 403 en /reportes/, /admin/usuarios y /admin/parametros",
+      "ms": 47
+    },
+    {
+      "codigo": "E2E-08",
+      "descripcion": "Funcionario no accede a administración",
+      "rol": "Funcionario",
+      "resultado": "APROBADA",
+      "detalle": "HTTP 403",
+      "ms": 14
+    },
+    {
+      "codigo": "E2E-09",
+      "descripcion": "Validación: solicitud sin asunto no se registra",
+      "rol": "Estudiante",
+      "resultado": "APROBADA",
+      "detalle": "Mensaje: «El asunto debe tener entre 5 y 120 caracteres.»",
+      "ms": 36
+    },
+    {
+      "codigo": "E2E-10",
+      "descripcion": "Estudiante registra una solicitud (prioridad ALTA)",
+      "rol": "Estudiante",
+      "resultado": "APROBADA",
+      "detalle": "Solicitud SOL-2026-0014 registrada correctamente.",
+      "ms": 45
+    },
+    {
+      "codigo": "E2E-11",
+      "descripcion": "Otro estudiante no puede ver la solicitud ajena (privacidad)",
+      "rol": "Estudiante",
+      "resultado": "APROBADA",
+      "detalle": "HTTP 403",
+      "ms": 12
+    },
+    {
+      "codigo": "E2E-12",
+      "descripcion": "Funcionario no puede asignar solicitudes",
+      "rol": "Funcionario",
+      "resultado": "APROBADA",
+      "detalle": "HTTP 403",
+      "ms": 26
+    },
+    {
+      "codigo": "E2E-13",
+      "descripcion": "Supervisor asigna la solicitud a Felipe Funcionario",
+      "rol": "Supervisor",
+      "resultado": "APROBADA",
+      "detalle": "Solicitud asignada a Felipe Funcionario.",
+      "ms": 79
+    },
+    {
+      "codigo": "E2E-14",
+      "descripcion": "Funcionario pasa la solicitud a En proceso",
+      "rol": "Funcionario",
+      "resultado": "APROBADA",
+      "detalle": "Estado actualizado a En proceso.",
+      "ms": 44
+    },
+    {
+      "codigo": "E2E-15",
+      "descripcion": "Funcionario registra una observación",
+      "rol": "Funcionario",
+      "resultado": "APROBADA",
+      "detalle": "Observación registrada.",
+      "ms": 48
+    },
+    {
+      "codigo": "E2E-16",
+      "descripcion": "Regla: no se puede resolver sin registrar la solución",
+      "rol": "Funcionario",
+      "resultado": "APROBADA",
+      "detalle": "Mensaje: «Para marcar como Resuelta debe registrar la solución aplicada (mín. 5 caracteres).»",
+      "ms": 34
+    },
+    {
+      "codigo": "E2E-17",
+      "descripcion": "Funcionario resuelve la solicitud con solución",
+      "rol": "Funcionario",
+      "resultado": "APROBADA",
+      "detalle": "Estado actualizado a Resuelta.",
+      "ms": 36
+    },
+    {
+      "codigo": "E2E-18",
+      "descripcion": "Estudiante confirma y cierra la solicitud",
+      "rol": "Estudiante",
+      "resultado": "APROBADA",
+      "detalle": "Estado actualizado a Cerrada.",
+      "ms": 43
+    },
+    {
+      "codigo": "E2E-19",
+      "descripcion": "Solicitud cerrada no admite cambios del estudiante",
+      "rol": "Estudiante",
+      "resultado": "APROBADA",
+      "detalle": "Transición rechazada",
+      "ms": 32
+    },
+    {
+      "codigo": "E2E-20",
+      "descripcion": "El historial muestra todos los estados recorridos",
+      "rol": "Supervisor",
+      "resultado": "APROBADA",
+      "detalle": "Registrada → Asignada → En proceso → Resuelta → Cerrada",
+      "ms": 15
+    },
+    {
+      "codigo": "E2E-21",
+      "descripcion": "Supervisor rechaza una solicitud con motivo",
+      "rol": "Supervisor",
+      "resultado": "APROBADA",
+      "detalle": "Estado actualizado a Rechazada.",
+      "ms": 90
+    },
+    {
+      "codigo": "E2E-22",
+      "descripcion": "Estudiante reabre una solicitud resuelta no conforme",
+      "rol": "Estudiante",
+      "resultado": "APROBADA",
+      "detalle": "Estado actualizado a Reabierta.",
+      "ms": 260
+    },
+    {
+      "codigo": "E2E-23",
+      "descripcion": "Búsqueda y filtros del listado",
+      "rol": "Supervisor",
+      "resultado": "APROBADA",
+      "detalle": "Filtro por texto + estado devuelve solo la solicitud cerrada",
+      "ms": 14
+    },
+    {
+      "codigo": "E2E-24",
+      "descripcion": "El estudiante recibe notificaciones y las marca como leídas",
+      "rol": "Estudiante",
+      "resultado": "APROBADA",
+      "detalle": "7 notificaciones nuevas; marcadas como leídas",
+      "ms": 80
+    },
+    {
+      "codigo": "E2E-25",
+      "descripcion": "Tablero de reportes e indicadores",
+      "rol": "Supervisor",
+      "resultado": "APROBADA",
+      "detalle": "HTTP 200 con indicadores por estado, categoría, prioridad y responsable",
+      "ms": 18
+    },
+    {
+      "codigo": "E2E-26",
+      "descripcion": "Exportación CSV de reportes",
+      "rol": "Supervisor",
+      "resultado": "APROBADA",
+      "detalle": "16 filas exportadas (text/csv; charset=utf-8)",
+      "ms": 14
+    },
+    {
+      "codigo": "E2E-27",
+      "descripcion": "Administrador crea un usuario nuevo",
+      "rol": "Administrador",
+      "resultado": "APROBADA",
+      "detalle": "prueba.20261127010226@sgsu.edu.co creado",
+      "ms": 447
+    },
+    {
+      "codigo": "E2E-28",
+      "descripcion": "No se permite un correo de usuario duplicado",
+      "rol": "Administrador",
+      "resultado": "APROBADA",
+      "detalle": "Mensaje: «Ya existe un usuario con ese documento o correo.»",
+      "ms": 13
+    },
+    {
+      "codigo": "E2E-29",
+      "descripcion": "El usuario nuevo puede iniciar sesión",
+      "rol": "Estudiante",
+      "resultado": "APROBADA",
+      "detalle": "HTTP 302 → solicitudes",
+      "ms": 733
+    },
+    {
+      "codigo": "E2E-30",
+      "descripcion": "Administrador crea una categoría",
+      "rol": "Administrador",
+      "resultado": "APROBADA",
+      "detalle": "Categoría guardada.",
+      "ms": 34
+    },
+    {
+      "codigo": "E2E-31",
+      "descripcion": "Página de parámetros del sistema",
+      "rol": "Administrador",
+      "resultado": "APROBADA",
+      "detalle": "HTTP 200",
+      "ms": 29
+    },
+    {
+      "codigo": "E2E-32",
+      "descripcion": "Cambio de contraseña con clave actual incorrecta es rechazado",
+      "rol": "Estudiante",
+      "resultado": "APROBADA",
+      "detalle": "Mensaje: «La contraseña actual no es correcta.»",
+      "ms": 434
+    },
+    {
+      "codigo": "E2E-33",
+      "descripcion": "Cerrar sesión invalida el acceso",
+      "rol": "Estudiante",
+      "resultado": "APROBADA",
+      "detalle": "HTTP 302 → /login",
+      "ms": 19
+    }
+  ]
+}

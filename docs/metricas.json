@@ -1,7 +1,7 @@
 {
   "archivos": [
     {
-      "archivo": "sgsu/__init__.py",
+      "archivo": "sgsu\\__init__.py",
       "loc": 52,
       "sloc": 40,
       "clases": 0,
@@ -13,7 +13,7 @@
       "cobertura": 100.0
     },
     {
-      "archivo": "sgsu/db.py",
+      "archivo": "sgsu\\db.py",
       "loc": 154,
       "sloc": 126,
       "clases": 0,
@@ -25,7 +25,7 @@
       "cobertura": 92.5
     },
     {
-      "archivo": "sgsu/dominio/__init__.py",
+      "archivo": "sgsu\\dominio\\__init__.py",
       "loc": 0,
       "sloc": 0,
       "clases": 0,
@@ -37,7 +37,7 @@
       "cobertura": 100.0
     },
     {
-      "archivo": "sgsu/dominio/entidades.py",
+      "archivo": "sgsu\\dominio\\entidades.py",
       "loc": 157,
       "sloc": 126,
       "clases": 11,
@@ -49,7 +49,7 @@
       "cobertura": 99.1
     },
     {
-      "archivo": "sgsu/dominio/estados.py",
+      "archivo": "sgsu\\dominio\\estados.py",
       "loc": 147,
       "sloc": 97,
       "clases": 9,
@@ -61,7 +61,7 @@
       "cobertura": 100.0
     },
     {
-      "archivo": "sgsu/repositorios/__init__.py",
+      "archivo": "sgsu\\repositorios\\__init__.py",
       "loc": 245,
       "sloc": 200,
       "clases": 8,
@@ -73,7 +73,7 @@
       "cobertura": 99.2
     },
     {
-      "archivo": "sgsu/servicios/__init__.py",
+      "archivo": "sgsu\\servicios\\__init__.py",
       "loc": 6,
       "sloc": 4,
       "clases": 2,
@@ -85,7 +85,7 @@
       "cobertura": 100.0
     },
     {
-      "archivo": "sgsu/servicios/eventos.py",
+      "archivo": "sgsu\\servicios\\eventos.py",
       "loc": 45,
       "sloc": 33,
       "clases": 2,
@@ -97,7 +97,7 @@
       "cobertura": 100.0
     },
     {
-      "archivo": "sgsu/servicios/fabrica.py",
+      "archivo": "sgsu\\servicios\\fabrica.py",
       "loc": 47,
       "sloc": 38,
       "clases": 1,
@@ -109,7 +109,7 @@
       "cobertura": 100.0
     },
     {
-      "archivo": "sgsu/servicios/notificaciones.py",
+      "archivo": "sgsu\\servicios\\notificaciones.py",
       "loc": 111,
       "sloc": 90,
       "clases": 2,
@@ -121,7 +121,7 @@
       "cobertura": 100.0
     },
     {
-      "archivo": "sgsu/servicios/reportes.py",
+      "archivo": "sgsu\\servicios\\reportes.py",
       "loc": 89,
       "sloc": 77,
       "clases": 1,
@@ -133,7 +133,7 @@
       "cobertura": 95.8
     },
     {
-      "archivo": "sgsu/servicios/solicitudes.py",
+      "archivo": "sgsu\\servicios\\solicitudes.py",
       "loc": 195,
       "sloc": 174,
       "clases": 1,
@@ -145,7 +145,7 @@
       "cobertura": 98.0
     },
     {
-      "archivo": "sgsu/servicios/usuarios.py",
+      "archivo": "sgsu\\servicios\\usuarios.py",
       "loc": 152,
       "sloc": 122,
       "clases": 4,
@@ -157,7 +157,7 @@
       "cobertura": 97.4
     },
     {
-      "archivo": "sgsu/web/__init__.py",
+      "archivo": "sgsu\\web\\__init__.py",
       "loc": 0,
       "sloc": 0,
       "clases": 0,
@@ -169,7 +169,7 @@
       "cobertura": 100.0
     },
     {
-      "archivo": "sgsu/web/admin.py",
+      "archivo": "sgsu\\web\\admin.py",
       "loc": 78,
       "sloc": 66,
       "clases": 0,
@@ -181,7 +181,7 @@
       "cobertura": 91.3
     },
     {
-      "archivo": "sgsu/web/auth.py",
+      "archivo": "sgsu\\web\\auth.py",
       "loc": 60,
       "sloc": 48,
       "clases": 0,
@@ -193,7 +193,7 @@
       "cobertura": 92.7
     },
     {
-      "archivo": "sgsu/web/notificaciones.py",
+      "archivo": "sgsu\\web\\notificaciones.py",
       "loc": 20,
       "sloc": 14,
       "clases": 0,
@@ -205,7 +205,7 @@
       "cobertura": 100.0
     },
     {
-      "archivo": "sgsu/web/reportes.py",
+      "archivo": "sgsu\\web\\reportes.py",
       "loc": 24,
       "sloc": 18,
       "clases": 0,
@@ -217,7 +217,7 @@
       "cobertura": 100.0
     },
     {
-      "archivo": "sgsu/web/seguridad.py",
+      "archivo": "sgsu\\web\\seguridad.py",
       "loc": 83,
       "sloc": 67,
       "clases": 0,
@@ -229,7 +229,7 @@
       "cobertura": 96.2
     },
     {
-      "archivo": "sgsu/web/solicitudes.py",
+      "archivo": "sgsu\\web\\solicitudes.py",
       "loc": 100,
       "sloc": 82,
       "clases": 0,
@@ -252,33 +252,33 @@
     "cc_prom": 2.57,
     "cc_max": 12,
     "funciones_cc_mayor_10": [
-      "sgsu/servicios/solicitudes.py:_validar_registro",
-      "sgsu/servicios/usuarios.py:_validar"
+      "sgsu\\servicios\\solicitudes.py:_validar_registro",
+      "sgsu\\servicios\\usuarios.py:_validar"
     ],
     "top_cc": [
       [
-        "sgsu/servicios/solicitudes.py:_validar_registro",
+        "sgsu\\servicios\\solicitudes.py:_validar_registro",
         12
       ],
       [
-        "sgsu/servicios/usuarios.py:_validar",
+        "sgsu\\servicios\\usuarios.py:_validar",
         12
       ],
       [
-        "sgsu/db.py:sembrar_demo",
+        "sgsu\\db.py:sembrar_demo",
         10
       ],
       [
-        "sgsu/servicios/solicitudes.py:cambiar_estado",
+        "sgsu\\servicios\\solicitudes.py:cambiar_estado",
         10
       ],
       [
-        "sgsu/repositorios/__init__.py:buscar",
+        "sgsu\\repositorios\\__init__.py:buscar",
         9
       ]
     ],
     "plantillas": 14,
-    "loc_plantillas": 341,
+    "loc_plantillas": 343,
     "loc_pruebas": 546
   }
 }
