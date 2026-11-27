@@ -60,7 +60,7 @@ def sembrar_basicos(con: sqlite3.Connection, admin_password: str = "Admin123*") 
     rol_admin = con.execute("SELECT id FROM rol WHERE nombre='ADMINISTRADOR'").fetchone()["id"]
     con.execute(
         "INSERT INTO usuario (documento, nombre, correo, password_hash, rol_id, dependencia) VALUES (?,?,?,?,?,?)",
-        ("1000000001", "Administrador del sistema", "admin@universidad.edu.co",
+        ("1000000001", "Administrador del sistema", "administrador@sgsu.edu.co",
          generate_password_hash(admin_password), rol_admin, "Oficina TIC"),
     )
     con.commit()
@@ -72,11 +72,11 @@ def sembrar_demo(con: sqlite3.Connection) -> None:
 
     roles = {r["nombre"]: r["id"] for r in con.execute("SELECT id, nombre FROM rol")}
     usuarios = [
-        ("1000000002", "Sandra Supervisora", "supervisor@universidad.edu.co", "SUPERVISOR", "Bienestar Universitario"),
-        ("1000000003", "Felipe Funcionario", "funcionario@universidad.edu.co", "FUNCIONARIO", "Registro Académico"),
-        ("1000000004", "Laura Funcionaria", "funcionaria2@universidad.edu.co", "FUNCIONARIO", "Soporte TIC"),
-        ("2020100001", "Esteban Estudiante", "estudiante@universidad.edu.co", "ESTUDIANTE", "Ingeniería de Sistemas"),
-        ("2020100002", "María Estudiante", "estudiante2@universidad.edu.co", "ESTUDIANTE", "Administración"),
+        ("1000000002", "Sandra Supervisora", "supervisor@sgsu.edu.co", "SUPERVISOR", "Bienestar Universitario"),
+        ("1000000003", "Felipe Funcionario", "funcionario1@sgsu.edu.co", "FUNCIONARIO", "Registro Académico"),
+        ("1000000004", "Laura Funcionaria", "funcionario2@sgsu.edu.co", "FUNCIONARIO", "Soporte TIC"),
+        ("2020100001", "Esteban Estudiante", "estudiante1@sgsu.edu.co", "ESTUDIANTE", "Ingeniería de Sistemas"),
+        ("2020100002", "María Estudiante", "estudiante2@sgsu.edu.co", "ESTUDIANTE", "Administración"),
     ]
     for doc, nombre, correo, rol, dep in usuarios:
         con.execute(
@@ -97,7 +97,7 @@ def sembrar_demo(con: sqlite3.Connection) -> None:
 
     srv = construir_servicios(con)
     u = {r["correo"].split("@")[0]: srv.usuarios.obtener(r["id"]) for r in con.execute("SELECT id, correo FROM usuario")}
-    est, est2, fun, fun2, sup = u["estudiante"], u["estudiante2"], u["funcionario"], u["funcionaria2"], u["supervisor"]
+    est, est2, fun, fun2, sup = u["estudiante1"], u["estudiante2"], u["funcionario1"], u["funcionario2"], u["supervisor"]
 
     base = datetime.now() - timedelta(days=20)
     casos = [

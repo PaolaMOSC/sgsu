@@ -15,10 +15,10 @@ def nueva(srv, est, prioridad="MEDIA", categoria=1, **kw):
 
 # ----------------------------------------------------------------- Autenticación (RF01)
 def test_login_correcto(srv):
-    assert srv.auth.autenticar("ADMIN@universidad.edu.co", "Admin123*").rol.value == "ADMINISTRADOR"
+    assert srv.auth.autenticar("ADMINISTRADOR@SGSU.edu.co", "Admin123*").rol.value == "ADMINISTRADOR"
 
 
-@pytest.mark.parametrize("correo,clave", [("admin@universidad.edu.co", "mala"), ("nadie@u.co", "Admin123*"), ("", "")])
+@pytest.mark.parametrize("correo,clave", [("administrador@sgsu.edu.co", "mala"), ("nadie@u.co", "Admin123*"), ("", "")])
 def test_login_incorrecto_mensaje_generico(srv, correo, clave):
     with pytest.raises(ErrorNegocio, match="Correo o contraseña incorrectos"):
         srv.auth.autenticar(correo, clave)
@@ -271,7 +271,7 @@ def test_correo_simulado(srv, usuarios, tmp_path):
     srv.parametros.actualizar("correo_habilitado", "1")
     nueva(srv, usuarios["estudiante"])
     log = (tmp_path / "correo.log").read_text(encoding="utf-8")
-    assert "supervisor@universidad.edu.co" in log
+    assert "supervisor@sgsu.edu.co" in log
 
 
 def test_observer_suscriptores(srv):

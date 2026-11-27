@@ -24,13 +24,13 @@ def test_login_fallido(web):
 
 
 def test_csrf_obligatorio(web):
-    r = web.c.post("/login", data={"correo": "admin@universidad.edu.co", "clave": "Admin123*"})
+    r = web.c.post("/login", data={"correo": "administrador@sgsu.edu.co", "clave": "Admin123*"})
     assert r.status_code == 400
 
 
 def test_redireccion_abierta_bloqueada(web):
     r = web.c.post("/login?next=//sitio-malicioso.com",
-                   data={"correo": "admin@universidad.edu.co", "clave": "Admin123*", "_csrf": "tok"})
+                   data={"correo": "administrador@sgsu.edu.co", "clave": "Admin123*", "_csrf": "tok"})
     assert "sitio-malicioso" not in r.headers["Location"]
 
 

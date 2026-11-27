@@ -33,10 +33,10 @@ Variables opcionales: `SGSU_SECRET_KEY` (clave de sesión; obligatoria en produc
 
 | Rol | Correo | Contraseña |
 |---|---|---|
-| Administrador | admin@universidad.edu.co | Admin123* |
-| Supervisor | supervisor@universidad.edu.co | Clave123* |
-| Funcionario | funcionario@universidad.edu.co · funcionaria2@universidad.edu.co | Clave123* |
-| Estudiante | estudiante@universidad.edu.co · estudiante2@universidad.edu.co | Clave123* |
+| Administrador | administrador@sgsu.edu.co | Admin123* |
+| Supervisor | supervisor@sgsu.edu.co | Clave123* |
+| Funcionario | funcionario1@sgsu.edu.co · funcionario2@sgsu.edu.co | Clave123* |
+| Estudiante | estudiante1@sgsu.edu.co · estudiante2@sgsu.edu.co | Clave123* |
 
 ## Uso rápido
 

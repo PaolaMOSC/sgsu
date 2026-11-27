@@ -25,10 +25,19 @@ def srv(con, tmp_path):
     return construir_servicios(con, str(tmp_path / "correo.log"))
 
 
+# Prefijo usado en las pruebas -> correo de demostración
+CORREOS = {"admin": "administrador", "supervisor": "supervisor", "funcionario": "funcionario1",
+           "funcionaria2": "funcionario2", "estudiante": "estudiante1", "estudiante2": "estudiante2"}
+
+
+def correo(prefijo):
+    return f"{CORREOS.get(prefijo, prefijo)}@sgsu.edu.co"
+
+
 @pytest.fixture
 def usuarios(srv):
     def por_correo(prefijo):
-        return srv.usuarios.repo.por_correo(f"{prefijo}@universidad.edu.co")
+        return srv.usuarios.repo.por_correo(correo(prefijo))
     return {k: por_correo(k) for k in ("admin", "supervisor", "funcionario", "funcionaria2", "estudiante", "estudiante2")}
 
 
@@ -53,7 +62,7 @@ class Navegador:
             s["_csrf"] = "tok"
 
     def login(self, prefijo, clave="Clave123*"):
-        return self.post("/login", correo=f"{prefijo}@universidad.edu.co", clave=clave)
+        return self.post("/login", correo=correo(prefijo), clave=clave)
 
     def post(self, url, **datos):
         datos.setdefault("_csrf", "tok")
