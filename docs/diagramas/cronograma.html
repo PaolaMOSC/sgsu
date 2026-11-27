@@ -9,8 +9,8 @@
   th{background:#f3e4e8;font-weight:bold;height:46px}
   .fase{width:240px;text-align:center;font-weight:bold;padding:0 14px}
   .tarea{width:470px;padding:0 14px;text-align:left;white-space:nowrap}
-  .linea{position:relative;width:1218px;height:58px}
-  .escala{position:relative;width:1218px;height:46px}
+  .linea{position:relative;width:1215px;height:58px}
+  .escala{position:relative;width:1215px;height:46px}
   .escala span{position:absolute;top:0;height:46px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:bold;border-left:1px solid #7a2a3d}
   .escala span:first-child{border-left:0}
   .sem{position:absolute;top:0;bottom:0;border-left:1px dashed #d9b8c1}
@@ -25,24 +25,23 @@
   <table id="tabla"></table>
 </div>
 <script>
-const INICIO = new Date(2026, 9, 19), DIAS = 42, PX = 29;
+const INICIO = new Date(2026, 10, 19), DIAS = 9, PX = 135;
 const fases = [
-  ["Inicio y planificación", [["Problema, alcance, riesgos y plan", "2026-10-19", 5]]],
-  ["Análisis", [["Requisitos, historias y casos de uso", "2026-10-24", 5], ["Modelos ER, estados y actividad", "2026-10-27", 4]]],
-  ["Diseño", [["Arquitectura, clases, patrones y BD", "2026-10-31", 6], ["Prototipos de interfaz", "2026-11-03", 3]]],
-  ["Implementación", [["Sprint 1 · BD, autenticación, usuarios y categorías", "2026-11-06", 6], ["Sprint 2 · Registro, asignación y ciclo de vida", "2026-11-12", 6], ["Sprint 3 · Historial, notificaciones y reportes", "2026-11-18", 5]]],
-  ["Pruebas y cierre", [["Pruebas, métricas y refactorización", "2026-11-20", 5], ["Informe final y ensayo de sustentación", "2026-11-24", 4], ["Entrega final", "2026-11-28", 0]]],
+  ["Inicio y planificación", [["Problema, alcance, riesgos y plan", "2026-11-19", 1]]],
+  ["Análisis", [["Requisitos, historias y casos de uso", "2026-11-20", 3], ["Modelos ER, estados y actividad", "2026-11-20", 3]]],
+  ["Diseño", [["Arquitectura, clases, patrones y BD", "2026-11-20", 3], ["Prototipos de interfaz", "2026-11-20", 3]]],
+  ["Implementación", [["Sprint 1 · BD, autenticación, usuarios y categorías", "2026-11-22", 4], ["Sprint 2 · Registro, asignación y ciclo de vida", "2026-11-22", 4], ["Sprint 3 · Historial, notificaciones y reportes", "2026-11-22", 4]]],
+  ["Pruebas y cierre", [["Pruebas, métricas y refactorización", "2026-11-25", 3], ["Informe final y ensayo de sustentación", "2026-11-25", 3], ["Entrega final", "2026-11-27", 0]]],
 ];
 const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const dia = s => { const [a, m, d] = s.split("-").map(Number); return Math.round((new Date(a, m - 1, d) - INICIO) / 864e5); };
 const fecha = n => { const f = new Date(INICIO); f.setDate(f.getDate() + n); return f; };
 const corta = f => `${f.getDate()} ${MESES[f.getMonth()]}`;
-const semanas = () => { let h = ""; for (let i = 0; i < DIAS; i += 7) h += `<div class="sem" style="left:${i * PX}px"></div>`; return h; };
+const semanas = () => { let h = ""; for (let i = 0; i < DIAS; i += 1) h += `<div class="sem" style="left:${i * PX}px"></div>`; return h; };
 
 let html = `<tr><th class="fase">Fase</th><th class="tarea">Actividad</th><th><div class="escala">`;
-for (let i = 0; i < DIAS; i += 7) {
-  const ancho = Math.min(7, DIAS - i) * PX;
-  html += `<span style="left:${i * PX}px;width:${ancho}px">${ancho >= 7 * PX ? "Sem. " : ""}${corta(fecha(i))}</span>`;
+for (let i = 0; i < DIAS; i += 1) {
+  html += `<span style="left:${i * PX}px;width:${PX}px">${corta(fecha(i))}</span>`;
 }
 html += `</div></th></tr>`;
 for (const [fase, tareas] of fases) {
@@ -52,11 +51,11 @@ for (const [fase, tareas] of fases) {
     html += `<td class="tarea">${nombre}</td><td><div class="linea">${semanas()}`;
     const x = dia(ini) * PX;
     if (dur === 0) {
-      html += `<div class="hito" style="left:${x + PX / 2 - 14}px"></div><div class="hito-txt" style="left:${x - 72}px">${corta(fecha(dia(ini)))}</div>`;
+      html += `<div class="hito" style="left:${x + PX / 2 - 14}px"></div><div class="hito-txt" style="left:${x - 20}px">${corta(fecha(dia(ini)))}</div>`;
     } else {
       const fin = fecha(dia(ini) + dur - 1), a = fecha(dia(ini));
-      const txt = a.getMonth() === fin.getMonth() ? `${a.getDate()}–${fin.getDate()} ${MESES[fin.getMonth()]}` : `${corta(a)} – ${corta(fin)}`;
-      html += `<div class="barra" style="left:${x + 2}px;width:${dur * PX - 4}px">${txt}</div>`;
+      const txt = dur === 1 ? corta(a) : a.getMonth() === fin.getMonth() ? `${a.getDate()}–${fin.getDate()} ${MESES[fin.getMonth()]}` : `${corta(a)} – ${corta(fin)}`;
+      html += `<div class="barra" style="left:${x + 6}px;width:${dur * PX - 12}px">${txt}</div>`;
     }
     html += `</div></td></tr>`;
   });
