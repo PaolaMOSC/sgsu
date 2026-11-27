@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Cronograma SGSU</title>
+<style>
+  body{margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#000}
+  #gantt{display:inline-block;padding:24px 28px}
+  h1{font-size:30px;text-align:center;margin:0 0 18px}
+  table{border-collapse:collapse}
+  td,th{border:1.5px solid #7a2a3d;padding:0;height:58px;font-size:20px}
+  th{background:#f3e4e8;font-weight:bold;height:46px}
+  .fase{width:240px;text-align:center;font-weight:bold;padding:0 14px}
+  .tarea{width:470px;padding:0 14px;text-align:left;white-space:nowrap}
+  .linea{position:relative;width:1218px;height:58px}
+  .escala{position:relative;width:1218px;height:46px}
+  .escala span{position:absolute;top:0;height:46px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:bold;border-left:1px solid #7a2a3d}
+  .escala span:first-child{border-left:0}
+  .sem{position:absolute;top:0;bottom:0;border-left:1px dashed #d9b8c1}
+  .barra{position:absolute;top:12px;height:34px;background:#7a2a3d;border-radius:6px;color:#fff;font-size:17px;font-weight:bold;
+         display:flex;align-items:center;justify-content:center;white-space:nowrap}
+  .hito{position:absolute;top:15px;width:28px;height:28px;background:#7a2a3d;transform:rotate(45deg)}
+  .hito-txt{position:absolute;top:0;height:58px;display:flex;align-items:center;font-size:17px;font-weight:bold;white-space:nowrap}
+</style></head>
+<body>
+<div id="gantt">
+  <h1>Cronograma del proyecto SGSU (2026)</h1>
+  <table id="tabla"></table>
+</div>
+<script>
+const INICIO = new Date(2026, 9, 19), DIAS = 42, PX = 29;
+const fases = [
+  ["Inicio y planificación", [["Problema, alcance, riesgos y plan", "2026-10-19", 5]]],
+  ["Análisis", [["Requisitos, historias y casos de uso", "2026-10-24", 5], ["Modelos ER, estados y actividad", "2026-10-27", 4]]],
+  ["Diseño", [["Arquitectura, clases, patrones y BD", "2026-10-31", 6], ["Prototipos de interfaz", "2026-11-03", 3]]],
+  ["Implementación", [["Sprint 1 · BD, autenticación, usuarios y categorías", "2026-11-06", 6], ["Sprint 2 · Registro, asignación y ciclo de vida", "2026-11-12", 6], ["Sprint 3 · Historial, notificaciones y reportes", "2026-11-18", 5]]],
+  ["Pruebas y cierre", [["Pruebas, métricas y refactorización", "2026-11-20", 5], ["Informe final y ensayo de sustentación", "2026-11-24", 4], ["Entrega final", "2026-11-28", 0]]],
+];
+const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const dia = s => { const [a, m, d] = s.split("-").map(Number); return Math.round((new Date(a, m - 1, d) - INICIO) / 864e5); };
+const fecha = n => { const f = new Date(INICIO); f.setDate(f.getDate() + n); return f; };
+const corta = f => `${f.getDate()} ${MESES[f.getMonth()]}`;
+const semanas = () => { let h = ""; for (let i = 0; i < DIAS; i += 7) h += `<div class="sem" style="left:${i * PX}px"></div>`; return h; };
+
+let html = `<tr><th class="fase">Fase</th><th class="tarea">Actividad</th><th><div class="escala">`;
+for (let i = 0; i < DIAS; i += 7) {
+  const ancho = Math.min(7, DIAS - i) * PX;
+  html += `<span style="left:${i * PX}px;width:${ancho}px">${ancho >= 7 * PX ? "Sem. " : ""}${corta(fecha(i))}</span>`;
+}
+html += `</div></th></tr>`;
+for (const [fase, tareas] of fases) {
+  tareas.forEach(([nombre, ini, dur], k) => {
+    html += "<tr>";
+    if (k === 0) html += `<td class="fase" rowspan="${tareas.length}">${fase}</td>`;
+    html += `<td class="tarea">${nombre}</td><td><div class="linea">${semanas()}`;
+    const x = dia(ini) * PX;
+    if (dur === 0) {
+      html += `<div class="hito" style="left:${x + PX / 2 - 14}px"></div><div class="hito-txt" style="left:${x - 72}px">${corta(fecha(dia(ini)))}</div>`;
+    } else {
+      const fin = fecha(dia(ini) + dur - 1), a = fecha(dia(ini));
+      const txt = a.getMonth() === fin.getMonth() ? `${a.getDate()}–${fin.getDate()} ${MESES[fin.getMonth()]}` : `${corta(a)} – ${corta(fin)}`;
+      html += `<div class="barra" style="left:${x + 2}px;width:${dur * PX - 4}px">${txt}</div>`;
+    }
+    html += `</div></td></tr>`;
+  });
+}
+document.getElementById("tabla").innerHTML = html;
+</script>
+</body></html>
